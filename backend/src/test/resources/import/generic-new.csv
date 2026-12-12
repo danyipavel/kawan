@@ -1,0 +1,4 @@
+external_id,full_name,email,phone,company,adult_confirmed
+N-1,Ayu Lestari,ayu.lestari@import.test,+6281111111111,Lestari Studio,yes
+N-2,Budi Santoso,budi.santoso@import.test,,,yes
+N-3,Citra Dewi,citra.dewi@import.test,+6282222222222,,yes

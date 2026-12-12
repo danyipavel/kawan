@@ -1,0 +1,9 @@
+external_id,full_name,email,phone,company,adult_confirmed
+R-1,Dewa Valid,dewa.valid@import.test,,,yes
+R-2,Eka Bad Email,not-an-email,,,yes
+R-3,,fajar.noname@import.test,,,yes
+,Gede No Id,gede.noid@import.test,,,yes
+R-5,Hadi Minor,hadi.minor@import.test,,,no
+R-6,Indah Blank Adult,indah.blank@import.test,,,
+R-1,Joko Same Id,joko.sameid@import.test,,,yes
+R-8,Kadek Same Email,DEWA.VALID@import.test,,,yes
