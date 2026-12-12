@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.statusPage.title}">Your request</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.statusPage.title}">Your request</h1>
+  <p class="note" th:if="${notice != null}" th:text="#{${notice}}">Sent.</p>
+  <p><strong th:text="${status.statusText()}">Waiting for a reply</strong></p>
+  <th:block th:if="${status.status() == 'ESCALATED' or status.status() == 'CLOSED'}">
+    <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+  </th:block>
+  <section>
+    <h2 th:text="#{wb.statusPage.replies}">Replies</h2>
+    <p th:if="${status.replies().isEmpty()}" th:text="#{wb.statusPage.noReplies}">No reply yet.</p>
+    <ul class="wb-list" th:if="${!status.replies().isEmpty()}">
+      <li th:each="r : ${status.replies()}"><p th:text="${r.text()}">Reply</p></li>
+    </ul>
+  </section>
+  <p><strong th:text="${status.keepCodeSafe()}">Keep your code safe.</strong></p>
+  <form class="wb-form" method="post" action="/r/follow-up" th:if="${canWrite}">
+    <input type="hidden" name="trackingCode" th:value="${trackingCode}" value="">
+    <label for="wb-follow" th:text="#{wb.statusPage.followUp}">Write more</label>
+    <textarea id="wb-follow" name="message" rows="5" maxlength="2000" required></textarea>
+    <button type="submit" th:text="#{wb.discreet.send}">Send</button>
+  </form>
+  <form class="wb-form" method="post" action="/r/withdraw">
+    <input type="hidden" name="trackingCode" th:value="${trackingCode}" value="">
+    <p class="note" th:text="#{wb.statusPage.withdrawText}">Deletes everything now.</p>
+    <button type="submit" th:text="#{wb.statusPage.withdraw}">Delete my request now</button>
+  </form>
+  <th:block th:unless="${status.status() == 'ESCALATED' or status.status() == 'CLOSED'}">
+    <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+  </th:block>
+</main>
+</body>
+</html>

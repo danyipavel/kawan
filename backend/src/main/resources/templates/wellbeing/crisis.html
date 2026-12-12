@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.crisis.title}">Help right now</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.crisis.title}">Help right now</h1>
+  <p th:text="#{wb.crisis.location(${location.name()})}">Canggu</p>
+  <section>
+    <h2 th:text="#{wb.crisis.emergency.title}">In an emergency</h2>
+    <p th:text="#{wb.crisis.emergency.text}">If you or someone near you is in danger, call now.</p>
+    <p class="wb-emergency"><a th:href="${crisisBar.telHref}" th:text="${crisis.emergencyNumber()}">112</a></p>
+  </section>
+  <section id="crisis-lines">
+    <h2 th:text="#{wb.crisis.lines.title}">Crisis lines</h2>
+    <p th:text="#{wb.crisis.lines.intro}">You can talk to someone.</p>
+    <ul class="wb-list" th:if="${!crisis.lines().isEmpty()}">
+      <li th:each="line : ${crisis.lines()}">
+        <strong th:text="${line.name()}">Line</strong><br>
+        <a th:href="${line.contact()}" th:text="${line.contact()}">contact</a><br>
+        <span th:text="#{wb.crisis.lines.hours(${line.hours()})}">24/7</span> ·
+        <span th:text="#{wb.crisis.lines.languages(${#strings.listJoin(line.languages(), ', ')})}">en</span>
+      </li>
+    </ul>
+    <div th:if="${crisis.lines().isEmpty()}">
+      <p th:text="#{wb.crisis.fallback}">National emergency number (Indonesia):</p>
+      <p class="wb-emergency"><a th:href="${'tel:' + nationalEmergencyNumber}" th:text="${nationalEmergencyNumber}">112</a></p>
+    </div>
+  </section>
+  <section>
+    <h2 th:text="#{wb.crisis.more.title}">More support</h2>
+    <p><a th:href="${referralsPath}" th:text="#{wb.crisis.more.referrals}">Professional support near you</a></p>
+  </section>
+</main>
+</body>
+</html>

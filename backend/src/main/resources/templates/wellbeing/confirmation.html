@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.confirm.title}">Your message has been sent</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.confirm.title}">Your message has been sent</h1>
+  <p th:text="#{wb.confirm.thanks}">Thank you for writing.</p>
+  <p th:text="#{wb.confirm.codeIntro}">This is your code.</p>
+  <p class="wb-code" th:text="${trackingCode}">CODE</p>
+  <p><strong th:text="#{wb.status.keepSafe}">Keep this code safe.</strong></p>
+  <p th:text="#{wb.discreet.window(${responseWindowHours})}">We aim to reply within 24 hours.</p>
+  <p><strong th:text="#{wb.discreet.notMonitored}">This form is not monitored around the clock and is not an emergency service.</strong></p>
+  <form class="wb-form" method="post" action="/r/status">
+    <input type="hidden" name="trackingCode" th:value="${trackingCode}" value="">
+    <button type="submit" th:text="#{wb.confirm.check}">See the status now</button>
+  </form>
+  <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+</main>
+</body>
+</html>

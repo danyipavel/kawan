@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.lookup.title}">Read replies with your code</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.lookup.title}">Read replies with your code</h1>
+  <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+  <form class="wb-form" method="post" action="/r/status">
+    <label for="wb-code" th:text="#{wb.lookup.code}">Your code</label>
+    <input id="wb-code" name="trackingCode" type="text" autocomplete="off" required value="">
+    <button type="submit" th:text="#{wb.lookup.submit}">Show</button>
+  </form>
+</main>
+</body>
+</html>

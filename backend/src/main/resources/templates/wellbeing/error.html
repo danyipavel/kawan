@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="${#messages.msgOrNull('wb.error.' + errorCode + '.title') ?: #messages.msg('wb.error.title')}">Something went wrong</title></head>
+<body>
+<main id="main">
+  <h1 th:text="${#messages.msgOrNull('wb.error.' + errorCode + '.title') ?: #messages.msg('wb.error.title')}">Something went wrong</h1>
+  <p th:text="${#messages.msgOrNull('wb.error.' + errorCode + '.text') ?: #messages.msg('wb.error.text')}">Please try again.</p>
+  <p th:if="${formPath != null}"><a th:href="${formPath}" th:text="#{wb.error.back}">Back to the form</a></p>
+  <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+</main>
+</body>
+</html>

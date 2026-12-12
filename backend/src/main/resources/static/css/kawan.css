@@ -10,3 +10,16 @@ a:focus, button:focus, input:focus, textarea:focus { outline: 3px solid var(--fo
 .lang-switch { display: flex; gap: 1rem; justify-content: flex-end; font-size: .9rem; }
 .note { color: var(--muted); }
 .site-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #d0d5da; display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .9rem; }
+/* Wellbeing pages: crisis-first bar, discreet form, crisis and referral lists. */
+.crisis-bar { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: .75rem 1rem; margin: -1rem -1rem 1rem; background: #fdecea; border-bottom: 2px solid #b3261e; font-weight: 600; }
+.crisis-bar a { color: #8c1d18; }
+.wb-emergency { font-size: 1.4rem; font-weight: 700; }
+.wb-code { font-family: ui-monospace, monospace; font-size: 1.2rem; letter-spacing: .05em; padding: .5rem; background: #f2f4f5; display: inline-block; }
+.wb-list { list-style: none; padding: 0; }
+.wb-list > li { border-top: 1px solid #d0d5da; padding: .75rem 0; }
+.wb-form label { display: block; font-weight: 600; margin-top: 1rem; }
+.wb-form textarea, .wb-form input[type=email], .wb-form input[type=tel], .wb-form input[type=text] { width: 100%; padding: .5rem; font: inherit; }
+.wb-form .wb-check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+.wb-form button { margin-top: 1rem; padding: .6rem 1.2rem; font: inherit; }
+.wb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.wb-stale { color: #8a4b00; }
