@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="${#messages.msgOrNull('error.title.' + errorStatus) ?: #messages.msg('error.title')}">Error</title></head>
+<body>
+<main id="main">
+  <h1 th:text="${#messages.msgOrNull('error.title.' + errorStatus) ?: #messages.msg('error.title')}">Error</h1>
+  <p th:text="${#messages.msgOrNull('error.body.' + errorStatus) ?: #messages.msg('error.body')}">Please try again later.</p>
+</main>
+</body>
+</html>

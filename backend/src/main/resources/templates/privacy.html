@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{privacy.title}">Privacy notice</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{privacy.of(${locationName})}">Privacy notice</h1>
+  <p class="note" th:if="${isDefault}" th:text="#{privacy.default.note}">Default notice.</p>
+  <p th:each="p : ${paragraphs}" th:text="${p}">Paragraph</p>
+</main>
+</body>
+</html>

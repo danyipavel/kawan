@@ -1,0 +1,12 @@
+/* Kawan base styles. Same-origin only (CSP style-src 'self'); no web fonts. */
+:root { --fg: #1d232a; --bg: #ffffff; --muted: #55606b; --accent: #0b6e4f; --focus: #1a5fb4; }
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; color: var(--fg); background: var(--bg); }
+body { margin: 0 auto; max-width: 42rem; padding: 1rem; }
+a { color: var(--accent); }
+a:focus, button:focus, input:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+.lang-switch { display: flex; gap: 1rem; justify-content: flex-end; font-size: .9rem; }
+.note { color: var(--muted); }
+.site-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #d0d5da; display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .9rem; }

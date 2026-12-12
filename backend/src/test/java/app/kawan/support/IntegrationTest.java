@@ -3,9 +3,11 @@ package app.kawan.support;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import java.io.IOException;
 import org.junit.jupiter.api.BeforeEach;
+import app.kawan.shared.state.ResettableState;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -43,11 +45,13 @@ public abstract class IntegrationTest {
     @Autowired protected MutableClock clock;
     @Autowired protected RecordingMailer mail;
     @Autowired protected JdbcTemplate jdbc;
+    @Autowired private ApplicationContext resettableStateContext;
     protected World world;
 
     @BeforeEach
     void resetWorld() {
         clock.reset();
+        resettableStateContext.getBeansOfType(ResettableState.class).values().forEach(ResettableState::reset);
         mail.clear();
         world = new World(mvc, clock, mail);
     }

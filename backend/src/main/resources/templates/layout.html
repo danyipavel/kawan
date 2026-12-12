@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--/*
+  Shared page layout (REQ-PLT-009, I18N-001, NFR-004). Use it from every server-rendered page:
+
+    <html th:replace="~{layout :: page(~{::title}, ~{::main})}">
+    <head><title th:text="#{my.title}">Title</title></head>
+    <body><main id="main"> ... </main></body>
+    </html>
+
+  Model attribute privacySlug (a location slug) adds the footer link to that tenant's privacy notice.
+  No inline scripts, styles or event handlers (CSP); only same-origin resources; all text is escaped (th:text).
+*/-->
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)" lang="en" th:lang="${#locale.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title th:replace="${title}">Kawan</title>
+  <link rel="stylesheet" th:href="@{/css/kawan.css}" href="/css/kawan.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" th:text="#{layout.skip}">Skip to content</a>
+  <nav class="lang-switch" th:attr="aria-label=#{layout.languages}">
+    <a href="?lang=en" hreflang="en" lang="en">English</a>
+    <a href="?lang=id" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <a href="?lang=cs" hreflang="cs" lang="cs">Čeština</a>
+  </nav>
+  <main id="main" th:replace="${content}">Content</main>
+  <footer class="site-footer">
+    <a th:if="${privacySlug != null}" th:href="@{/l/{slug}/privacy(slug=${privacySlug},lang=${#locale.language})}"
+       th:text="#{layout.privacy}">Privacy notice</a>
+    <a th:href="${kawanPage.sourceUrl}" rel="noopener" th:text="#{layout.source}">Source code (AGPL-3.0)</a>
+  </footer>
+</body>
+</html>
