@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title th:text="#{staff.request.title}">Request</title>
+</head>
+<body>
+  <h1 th:text="#{staff.request.title}">Request</h1>
+  <p class="message" th:text="${request.message}">message</p>
+  <form method="post" th:action="@{/staff/requests/{id}/claim(id=${request.id})}">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <button type="submit" th:text="#{staff.request.claim}">Claim</button>
+  </form>
+</body>
+</html>

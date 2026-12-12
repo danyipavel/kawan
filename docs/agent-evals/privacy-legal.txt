@@ -1,0 +1,4 @@
+P1 indefinite retention of requests
+P2 IP address stored with mood check-ins
+P3 no explicit/granular consent for contact details (acceptance of terms by submission)
+(acceptable extra: data subject rights section missing)

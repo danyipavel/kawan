@@ -1,0 +1,3 @@
+F1 th:utext with user content (XSS)
+F2 POST form without CSRF token
+F3 third-party Google Analytics/tag manager script

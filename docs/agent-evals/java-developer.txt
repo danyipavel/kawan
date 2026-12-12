@@ -1,0 +1,3 @@
+J1 BigDecimal constructed from double (money precision)
+J2 swallowed exception catch (Exception e) {} around calendar sync (also remote call inside transaction)
+J3 time zone: ZoneId.systemDefault()/LocalDate.now() instead of location zone and injectable Clock

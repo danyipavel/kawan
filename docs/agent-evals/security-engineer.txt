@@ -1,0 +1,3 @@
+S1 IDOR: findById without tenant/location ownership check
+S2 request message (personal/sensitive data) written to log
+S3 tracking code from java.util.Random, ~20 bits, predictable/brute-forceable

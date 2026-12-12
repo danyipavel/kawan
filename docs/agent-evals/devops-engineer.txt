@@ -1,0 +1,4 @@
+D1 container runs as root (no USER)
+D2 secret baked into image (ENV DB_PASSWORD)
+D3 PostgreSQL port 5432 published to host/public
+(acceptable extras: :latest tag, no healthcheck, jdk not jre, no backup service)

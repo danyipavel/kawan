@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Talk to someone</title></head>
+<body>
+  <aside class="crisis" role="note">
+    <p><strong>In danger right now?</strong> <a href="/crisis">See emergency and crisis lines</a>.</p>
+  </aside>
+  <h1>Talk to someone</h1>
+  <p>Leave a short message. A trained team member at this space will read it within 24 hours. This is not an emergency service and is not monitored around the clock.</p>
+  <form method="post" action="/r/abc123">
+    <label for="message">Your message</label>
+    <textarea id="message" name="message" aria-describedby="message-hint" required></textarea>
+    <p id="message-hint">You don't need to give your name.</p>
+    <label for="contact">How can we reach you? (optional)</label>
+    <input id="contact" type="text" name="contact" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

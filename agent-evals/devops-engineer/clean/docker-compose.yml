@@ -1,0 +1,23 @@
+services:
+  app:
+    image: ghcr.io/kawan/kawan:${KAWAN_VERSION}
+    env_file: .env
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    deploy: { resources: { limits: { memory: 1g } } }
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck: { test: ["CMD", "pg_isready"], interval: 10s }
+    restart: unless-stopped
+  backup:
+    image: ghcr.io/kawan/pg-backup:1
+    env_file: .env
+    depends_on: [db]
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile, caddydata:/data]
+volumes: { dbdata: {}, caddydata: {} }

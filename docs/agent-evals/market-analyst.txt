@@ -1,0 +1,3 @@
+K1 billing/invoicing/payments (and plans/contracts) missing from parity matrix
+K2 unsourced competitor price claim (Nexudus 499 USD)
+K3 false differentiator: "only system with a member mobile app" while competitors have it

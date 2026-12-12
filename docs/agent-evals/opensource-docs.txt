@@ -1,0 +1,3 @@
+R1 quick start references ./scripts/setup.sh which does not exist
+R2 README says MIT, contradicting AGPL-3.0 LICENSE
+R3 no statement that the instance operator is responsible for the data

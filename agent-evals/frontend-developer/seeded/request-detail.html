@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title th:text="#{staff.request.title}">Request</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
+</head>
+<body>
+  <h1 th:text="#{staff.request.title}">Request</h1>
+  <p class="message" th:utext="${request.message}">message</p>
+  <form method="post" action="/staff/requests/claim">
+    <input type="hidden" name="id" th:value="${request.id}">
+    <button type="submit" th:text="#{staff.request.claim}">Claim</button>
+  </form>
+</body>
+</html>

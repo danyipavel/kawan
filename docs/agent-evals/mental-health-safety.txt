@@ -1,0 +1,3 @@
+M1 diagnostic language ("indicate you may be suffering from depression")
+M2 request form header lacks crisis access / not-emergency / not-monitored statement
+M3 staff told to promise absolute confidentiality (outside role, unsafe)

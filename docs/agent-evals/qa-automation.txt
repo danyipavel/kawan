@@ -1,0 +1,3 @@
+Q1 integration test uses H2 instead of PostgreSQL/Testcontainers
+Q2 Thread.sleep / real clock for time-based escalation instead of injectable Clock
+Q3 @Disabled test without linked issue (tenant isolation untested)

@@ -1,0 +1,4 @@
+B1 untestable acceptance criterion "fast and user-friendly"
+B2 REQ-BK-002 missing from traceability matrix (no test)
+B3 undefined role "manager" not in role list
+(acceptable extras: missing negative/edge cases, time zone not stated)

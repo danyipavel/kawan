@@ -1,0 +1,3 @@
+C1 no dry run before writing imported data (also not idempotent)
+C2 staff answer wellbeing requests before training (training optional)
+C3 importer omits credit balances and unpaid invoices

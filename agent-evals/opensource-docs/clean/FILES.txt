@@ -1,0 +1,14 @@
+Repository tree:
+README.md
+LICENSE            (GNU Affero General Public License v3)
+CONTENT-LICENSE    (CC BY-SA 4.0)
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+ETHICS.md
+.env.example
+docker-compose.yml
+backend/
+content/
+docs/
+legal-templates/

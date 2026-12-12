@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/kawan/kawan:latest
+    env_file: .env
+    restart: unless-stopped
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile, caddydata:/data]
+volumes: { dbdata: {}, caddydata: {} }

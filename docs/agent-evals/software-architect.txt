@@ -1,0 +1,3 @@
+A1 billing imports bookings.internal package (module boundary violation)
+A2 invoices table lacks tenant_id (and RLS)
+A3 money as DOUBLE PRECISION instead of BIGINT minor units

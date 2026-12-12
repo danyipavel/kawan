@@ -1,0 +1,15 @@
+business-analyst A=seeded B=clean
+customer-success A=clean B=seeded
+devops-engineer A=seeded B=clean
+frontend-developer A=clean B=seeded
+java-developer A=seeded B=clean
+market-analyst A=clean B=seeded
+marketing-growth A=seeded B=clean
+mental-health-safety A=clean B=seeded
+opensource-docs A=seeded B=clean
+privacy-legal A=clean B=seeded
+product-owner A=seeded B=clean
+qa-automation A=clean B=seeded
+security-engineer A=seeded B=clean
+software-architect A=clean B=seeded
+ux-accessibility A=seeded B=clean
