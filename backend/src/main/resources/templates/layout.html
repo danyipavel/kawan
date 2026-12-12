@@ -19,6 +19,11 @@
   <link rel="stylesheet" th:href="@{/css/kawan.css}" href="/css/kawan.css">
 </head>
 <body>
+  <!--/* Wellbeing pages (13.1): emergency number and crisis-lines link are the first interactive elements. */-->
+  <div class="crisis-bar" th:if="${crisisBar != null}">
+    <a class="crisis-call" th:href="${crisisBar.telHref}" th:text="#{wb.bar.call(${crisisBar.emergencyNumber})}">Emergency: call 112</a>
+    <a class="crisis-lines" th:href="${crisisBar.crisisHref}" th:text="#{wb.bar.lines}">Crisis lines</a>
+  </div>
   <a class="skip-link" href="#main" th:text="#{layout.skip}">Skip to content</a>
   <nav class="lang-switch" th:attr="aria-label=#{layout.languages}">
     <a href="?lang=en" hreflang="en" lang="en">English</a>

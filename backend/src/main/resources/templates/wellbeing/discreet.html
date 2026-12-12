@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.discreet.title}">Write to someone here</title></head>
+<body>
+<main id="main">
+  <!--/* Order fixed by REQ-WB-001; these texts cannot be removed by the tenant. */-->
+  <th:block th:if="${enabled}">
+    <h1 th:text="#{wb.discreet.title}">Write to someone here</h1>
+    <p th:text="${location.name()}">Canggu</p>
+    <p><strong th:text="#{wb.discreet.notMonitored}">This form is not monitored around the clock and is not an emergency service.</strong></p>
+    <p th:text="#{wb.discreet.window(${responseWindowHours})}">We aim to reply within 24 hours.</p>
+    <p th:text="#{wb.discreet.readers}">Who can read your message.</p>
+    <p th:text="#{wb.discreet.privacy}">Privacy, except when someone's safety is at risk.</p>
+    <p><span th:text="#{wb.discreet.adults}">This service is for adults.</span>
+      <a th:href="${crisisPath}" th:text="#{wb.discreet.under18}">Under 18? Talk to a crisis line now.</a></p>
+
+    <form class="wb-form" method="post" th:attr="action=${formPath}">
+      <label for="wb-message" th:text="#{wb.discreet.message}">Your message</label>
+      <textarea id="wb-message" name="message" rows="8" maxlength="2000" required></textarea>
+      <p class="note" th:text="#{wb.discreet.messageHint}">Up to 2000 characters.</p>
+
+      <fieldset>
+        <legend th:text="#{wb.discreet.contact.legend}">If you want a reply by email or WhatsApp (optional)</legend>
+        <p class="note" th:text="#{wb.discreet.contact.hint}">Without contact details, read replies with your code.</p>
+        <label for="wb-email" th:text="#{wb.discreet.contact.email}">Email</label>
+        <input id="wb-email" name="email" type="email" autocomplete="off" value="">
+        <label for="wb-whatsapp" th:text="#{wb.discreet.contact.whatsapp}">WhatsApp number</label>
+        <input id="wb-whatsapp" name="whatsapp" type="tel" autocomplete="off" placeholder="+6281234567890" value="">
+        <label class="wb-check" for="wb-consent">
+          <input id="wb-consent" name="consent" type="checkbox" value="yes">
+          <span th:text="#{wb.consent.text}">Consent text.</span>
+        </label>
+      </fieldset>
+
+      <div class="wb-hp" aria-hidden="true">
+        <label for="wb-website" th:text="#{wb.discreet.honeypot}">Leave this field empty</label>
+        <input id="wb-website" name="website" type="text" tabindex="-1" autocomplete="off" value="">
+      </div>
+      <input type="hidden" name="renderedAt" th:value="${renderedAt}" value="0">
+      <button type="submit" th:text="#{wb.discreet.send}">Send</button>
+    </form>
+    <p><a href="/r/status" th:text="#{wb.discreet.haveCode}">Already wrote to us? Read replies with your code.</a></p>
+  </th:block>
+
+  <th:block th:unless="${enabled}">
+    <h1 th:text="#{wb.disabled.title}">This channel is not available here</h1>
+    <p th:text="#{wb.disabled.text(${location.name()})}">The discreet channel is not available at this location.</p>
+    <p th:text="#{wb.disabled.help}">You can still get help now.</p>
+    <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+  </th:block>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.withdrawn.title}">Your request has been deleted</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.withdrawn.title}">Your request has been deleted</h1>
+  <p th:text="#{wb.withdrawn.text}">Everything was deleted. You are welcome to write again.</p>
+  <th:block th:replace="~{wellbeing/parts :: lines}"></th:block>
+</main>
+</body>
+</html>

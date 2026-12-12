@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{wb.referrals.title}">Professional support</title></head>
+<body>
+<main id="main">
+  <h1 th:text="#{wb.referrals.title}">Professional support</h1>
+  <p th:text="#{wb.referrals.intro(${location.name()})}">Services listed by this coworking.</p>
+  <p th:text="#{wb.referrals.urgent}">If it is urgent, use the crisis lines.</p>
+  <p th:if="${entries.isEmpty()}" th:text="#{wb.referrals.empty}">No entries yet.</p>
+  <ul class="wb-list" th:if="${!entries.isEmpty()}">
+    <li th:each="e : ${entries}">
+      <h2 th:text="${e.name()}">Name</h2>
+      <p>
+        <span th:text="${#messages.msg('wb.referral.type.' + e.type())}">Psychologist</span> ·
+        <span th:text="#{wb.referrals.licence(${e.licenceType()})}">Licence</span><br>
+        <span th:text="#{wb.referrals.cost(${e.costRange()})}">Cost</span><br>
+        <span th:text="#{wb.referrals.languages(${e.languages()})}">Languages</span><br>
+        <a th:href="${e.contact()}" th:text="${e.contact()}">contact</a><br>
+        <span th:text="#{wb.referrals.verified(${kawanPage.date(e.verifiedOn())})}">Checked on</span>
+      </p>
+      <p class="wb-stale" th:if="${e.stale()}" th:text="#{wb.referrals.stale(${kawanPage.date(e.verifiedOn())})}">details last checked</p>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Emergency number and active crisis lines of the location (model: crisis, crisisBar, referralsPath). */-->
+<section th:fragment="lines" id="crisis-help">
+  <h2 th:text="#{wb.crisis.title}">Help right now</h2>
+  <p><span th:text="#{wb.crisis.emergency.text}">If you or someone near you is in danger, call now.</span>
+    <a class="wb-emergency" th:href="${crisisBar.telHref}" th:text="${crisisBar.emergencyNumber}">112</a></p>
+  <th:block th:if="${crisis != null}">
+    <ul class="wb-list" th:if="${!crisis.lines().isEmpty()}">
+      <li th:each="line : ${crisis.lines()}">
+        <strong th:text="${line.name()}">Line</strong><br>
+        <a th:href="${line.contact()}" th:text="${line.contact()}">contact</a><br>
+        <span th:text="#{wb.crisis.lines.hours(${line.hours()})}">24/7</span>
+      </li>
+    </ul>
+    <p th:if="${crisis.lines().isEmpty()}"><span th:text="#{wb.crisis.fallback}">National emergency number:</span>
+      <a th:href="${'tel:' + nationalEmergencyNumber}" th:text="${nationalEmergencyNumber}">112</a></p>
+    <p><a th:href="${crisisPath}" th:text="#{wb.bar.lines}">Crisis lines</a> ·
+      <a th:href="${referralsPath}" th:text="#{wb.crisis.more.referrals}">Professional support near you</a></p>
+  </th:block>
+</section>
+</body>
+</html>
