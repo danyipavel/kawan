@@ -34,7 +34,7 @@ Každý návrh, obrazovka, text i kód se kontroluje proti těmto pravidlům. Po
 | P9 | **Ověřování:** jen licencovaní odborníci a registrovaná zařízení, u každého kontaktu datum a role ověřovatele, kontrola druhým člověkem, starší než 6 měsíců = varování. |
 | P10 | **Neověřené město nikdy nenechá člověka bez pomoci:** národní tísňové číslo, Find A Helpline, online terapie, jasně označeno „toto město zatím neověřeno“. |
 | P11 | **Nomád nikdy neplatí Mataře.** Platí organizace kolem něj (kap. 6). |
-| P12 | **Vizuál:** schválený styl z obrazovky „04 Domů“ (podklad #f6f6f8, bílé karty r24–32, nadpisy 600 dvoubarevně černá/#a3a6ad, žlutý akcent #ffd84a, černé pilulkové CTA, Phosphor ikony v kruzích, Open Doodles). **Žádné stíny palem, žádné červené bannery, žádné glass efekty, žádné zástupné texty v hranatých závorkách.** Max 3–4 bloky na obrazovku. |
+| P12 | **Vizuál:** schválený styl z obrazovky „04 Domů“ (podklad #f6f6f8, bílé karty r24–32, nadpisy 600 dvoubarevně černá/#6b6e76, žlutý akcent #ffd84a, černé pilulkové CTA, Phosphor ikony v kruzích, Open Doodles). **Žádné stíny palem, žádné červené bannery, žádné glass efekty, žádné zástupné texty v hranatých závorkách.** Max 3–4 bloky na obrazovku. **Čitelnost pro všechny:** každý text má kontrast aspoň 4,5:1 (WCAG AA), sekundární text #55585f, nikdy světle šedá (#a3a6ad a světlejší je zakázaná pro text). |
 | P13 | **Tón:** krátké, klidné, lidské věty. Hledání pomoci je normální. Žádný strach, statistiky sebevražd ani „léčí/zabraňuje vyhoření“. |
 
 ## 3. Hlavní tok (nomád)
