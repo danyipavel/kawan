@@ -6,9 +6,10 @@ const root = document.getElementById('app');
 // --- State ---------------------------------------------------------------
 // Answers live in sessionStorage: this tab only, gone when it closes, never sent.
 // Only the city is remembered between visits.
+const memory = {}; // Used when the browser blocks storage.
 const store = {
-  get(area, key) { try { return window[area].getItem(key); } catch { return null; } },
-  set(area, key, value) { try { window[area].setItem(key, value); } catch { /* private mode */ } },
+  get(area, key) { try { return window[area].getItem(key) ?? memory[key] ?? null; } catch { return memory[key] ?? null; } },
+  set(area, key, value) { memory[key] = value; try { window[area].setItem(key, value); } catch { /* blocked */ } },
 };
 const answers = {
   get topic() { const t = store.get('sessionStorage', 'topic'); return t in TOPICS ? t : null; },

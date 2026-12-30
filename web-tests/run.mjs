@@ -77,6 +77,14 @@ await test('Answers never reach the address or permanent storage', async (page) 
   assert.ok(!(await page.evaluate(() => JSON.stringify(localStorage))).includes('anxiety'));
 });
 
+await test('Result opens when the browser blocks storage', async (page) => {
+  await page.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new Error('blocked'); } }); });
+  await page.goto(`${base}/?c=canggu#topic`);
+  await page.locator('.tile:has([value=sleep])').click();
+  await page.getByRole('button', { name: 'Show me' }).click();
+  await page.getByText('See a doctor first').waitFor();
+});
+
 await test('K1 help is one tap from every screen and calls work', async (page) => {
   await page.goto(base);
   for (const route of ROUTES.filter((r) => r !== 'help')) {
