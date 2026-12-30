@@ -87,7 +87,7 @@ const screens = {
       <fieldset class="seg"><legend>How would you like it?</legend>
         ${[['person', 'In person'], ['online', 'Online'], ['any', 'Either']].map(([v, t]) => `<label><input type="radio" name="form" value="${v}" ${answers.form === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}
       </fieldset>
-      <div class="cta"><button class="button" ${answers.topic ? '' : 'disabled'}>Show me</button><a class="quiet" href="#home">Skip</a></div>
+      <div class="cta"><button type="button" class="button" ${answers.topic ? '' : 'disabled'}>Show me</button><a class="quiet" href="#home">Skip</a></div>
     </form>`,
     ready() {
       const form = document.getElementById('topic');
@@ -97,7 +97,7 @@ const screens = {
         answers.form = data.get('form');
         form.querySelector('.button').disabled = !data.get('topic');
       });
-      form.addEventListener('submit', (e) => { e.preventDefault(); location.hash = '#next'; });
+      form.querySelector('.button').addEventListener('click', () => { location.hash = '#next'; });
     } }),
 
   // C3
